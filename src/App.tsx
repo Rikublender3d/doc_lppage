@@ -119,7 +119,7 @@ function App() {
               約90分の検査で、今の状態を数字とレポートに。
             </p>
             <dl className="grid grid-cols-3 gap-2 md:flex md:gap-8 mb-6">
-              {[['90', '分', 'じっくり検査'], ['当日', '', '結果とレポート'], ['0', '件', '痛い検査']].map(([n, u, l]) => (
+              {[['90', '分', 'じっくり検査'], ['当日', '', '結果とレポート'], ['6', '項目', '唾液でわかるリスク']].map(([n, u, l]) => (
                 <div key={l} className="card md:shadow-none md:bg-transparent text-center md:text-left py-3 md:py-0">
                   <dt className="font-num font-bold text-2xl md:text-[28px] leading-tight">{n}<small className="font-sans text-xs ml-0.5">{u}</small></dt>
                   <dd className="text-xs text-ink-muted">{l}</dd>
