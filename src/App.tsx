@@ -1,5 +1,6 @@
 import heroImage from './assets/hero.webp';
 import worryImage from './assets/recommend2.webp';
+import doctorImage from './assets/doctor.webp';
 import {
   LuDroplet, LuScanLine, LuActivity, LuSearch, LuCheck, LuPhone, LuCalendarCheck,
   LuMenu, LuMapPin, LuClock,
@@ -76,14 +77,14 @@ function App() {
       <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur border-b border-line">
         <div className="max-w-6xl mx-auto px-4 h-14 md:h-[72px] flex items-center justify-between">
           <p className="font-round font-bold text-base md:text-xl">
-            キースブライト<span className="text-mint">歯科ドック</span>
+            キースブライト<span className="text-brand">歯科ドック</span>
           </p>
           <nav className="hidden md:flex items-center gap-6 text-sm text-ink-muted">
-            <a href="#features" className="hover:text-mint">わかること</a>
-            <a href="#result" className="hover:text-mint">結果サンプル</a>
-            <a href="#price" className="hover:text-mint">料金</a>
-            <a href="#faq" className="hover:text-mint">よくある質問</a>
-            <a href={`tel:${TEL}`} className="hover:text-mint">{TEL}</a>
+            <a href="#features" className="hover:text-brand">わかること</a>
+            <a href="#result" className="hover:text-brand">結果サンプル</a>
+            <a href="#price" className="hover:text-brand">料金</a>
+            <a href="#faq" className="hover:text-brand">よくある質問</a>
+            <a href={`tel:${TEL}`} className="hover:text-brand">{TEL}</a>
             <ReserveButton className="min-h-[44px]" />
           </nav>
           <a href="#contact" className="md:hidden w-11 h-11 grid place-items-center" aria-label="予約・お問い合わせへ">
@@ -151,7 +152,7 @@ function App() {
             <ul className="grid md:grid-cols-2 gap-2 md:gap-3">
               {worries.map((w) => (
                 <li key={w} className="card flex items-center gap-3 px-4 md:px-6 py-3 md:py-4 font-medium">
-                  <span className="w-6 h-6 rounded-full bg-mint text-white grid place-items-center flex-none"><LuCheck className="text-sm" aria-hidden /></span>
+                  <span className="w-6 h-6 rounded-full bg-brand text-white grid place-items-center flex-none"><LuCheck className="text-sm" aria-hidden /></span>
                   {w}
                 </li>
               ))}
@@ -161,14 +162,14 @@ function App() {
       </section>
 
       {/* Features */}
-      <section id="features" className="py-12 md:py-20 px-4 bg-mint-soft">
+      <section id="features" className="py-12 md:py-20 px-4 bg-brand-soft">
         <div className="max-w-6xl mx-auto">
           <h2 className="h-sec">歯科ドックで、わかること</h2>
           <p className="sub-sec">目で見る検診ではわからない部分まで、まとめて確かめます。</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {features.map(({ icon: Icon, title, desc }) => (
               <div key={title} className="card p-6">
-                <div className="w-11 h-11 rounded-full bg-mint-soft text-mint grid place-items-center"><Icon className="text-[22px]" aria-hidden /></div>
+                <div className="w-11 h-11 rounded-full bg-brand-soft text-brand grid place-items-center"><Icon className="text-[22px]" aria-hidden /></div>
                 <h3 className="font-bold text-lg mt-3 mb-2">{title}</h3>
                 <p className="text-sm leading-[22px] text-ink-muted">{desc}</p>
               </div>
@@ -186,14 +187,14 @@ function App() {
             <div className="card p-6 md:p-8 grid grid-cols-[auto_1fr] gap-6 items-center">
               <div>
                 <p className="text-[13px] font-bold text-ink-muted">総合スコア</p>
-                <p className="font-num font-bold text-mint text-[56px] leading-none">82<small className="text-base text-ink-muted font-medium ml-0.5">/100</small></p>
+                <p className="font-num font-bold text-brand text-[56px] leading-none">82<small className="text-base text-ink-muted font-medium ml-0.5">/100</small></p>
                 <span className="badge mt-2">サンプル</span>
               </div>
               <div className="space-y-2">
                 {scores.map((s) => (
                   <div key={s.label} className="grid grid-cols-[6.5em_1fr_2em] gap-2 items-center text-sm">
                     <span>{s.label}</span>
-                    <div className="h-2 rounded-full bg-mint-soft overflow-hidden"><div className="h-full bg-mint rounded-full" style={{ width: `${s.value}%` }} /></div>
+                    <div className="h-2 rounded-full bg-brand-soft overflow-hidden"><div className="h-full bg-brand rounded-full" style={{ width: `${s.value}%` }} /></div>
                     <b className="font-num text-right">{s.value}</b>
                   </div>
                 ))}
@@ -213,7 +214,7 @@ function App() {
       </section>
 
       {/* Compare */}
-      <section className="py-12 md:py-20 px-4 bg-mint-soft">
+      <section className="py-12 md:py-20 px-4 bg-brand-soft">
         <div className="max-w-4xl mx-auto">
           <h2 className="h-sec">いつもの検診との違い</h2>
           <p className="sub-sec">「虫歯があるか」だけでなく、「これからのリスク」まで見ます。</p>
@@ -223,7 +224,7 @@ function App() {
                 <tr>
                   <th className="p-4 bg-surface" />
                   <th className="p-4 bg-surface text-ink-muted text-sm font-bold">一般的な定期検診</th>
-                  <th className="p-4 bg-mint text-white text-sm font-bold">歯科ドック</th>
+                  <th className="p-4 bg-brand text-white text-sm font-bold">歯科ドック</th>
                 </tr>
               </thead>
               <tbody>
@@ -231,7 +232,7 @@ function App() {
                   <tr key={r.item} className="border-t border-line">
                     <td className="p-4 font-bold">{r.item}</td>
                     <td className="p-4 text-center text-ink-muted">{r.normal}</td>
-                    <td className="p-4 text-center text-mint font-bold">{r.dock}</td>
+                    <td className="p-4 text-center text-brand font-bold">{r.dock}</td>
                   </tr>
                 ))}
               </tbody>
@@ -243,9 +244,9 @@ function App() {
       {/* Doctor */}
       <section className="py-12 md:py-20 px-4">
         <div className="max-w-6xl mx-auto card rounded-lg p-6 md:p-12 md:grid md:grid-cols-[200px_1fr] md:gap-12 md:items-center">
-          <div className="w-32 h-32 md:w-[200px] md:h-[200px] mx-auto mb-6 md:mb-0 rounded-full bg-mint-soft grid place-items-center text-ink-muted text-sm">院長の写真</div>
+          <img src={doctorImage} alt="担当医師" width={372} height={307} loading="lazy" className="w-32 h-32 md:w-[200px] md:h-[200px] mx-auto mb-6 md:mb-0 rounded-full object-cover object-top bg-brand-soft" />
           <div>
-            <p className="text-sm font-bold text-mint mb-2">担当Dr.からの一言</p>
+            <p className="text-sm font-bold text-brand mb-2">担当Dr.からの一言</p>
             <blockquote className="font-round font-bold text-xl md:text-2xl leading-relaxed mb-4">
               「大切なのは、お口の状態を<br className="hidden md:block" />ご自身が把握することです。」
             </blockquote>
@@ -259,14 +260,14 @@ function App() {
       </section>
 
       {/* Price */}
-      <section id="price" className="py-12 md:py-20 px-4 bg-mint-soft">
+      <section id="price" className="py-12 md:py-20 px-4 bg-brand-soft">
         <div className="max-w-6xl mx-auto">
           <h2 className="h-sec">料金</h2>
           <p className="sub-sec">すべて税込。初回カウンセリングは無料です。</p>
           <div className="grid md:grid-cols-3 gap-6 md:items-start pt-4">
             {plans.map((p) => (
               <div key={p.name} className={`relative rounded-md shadow-card p-6 flex flex-col gap-3 ${p.popular ? 'bg-deep text-deep-on md:-translate-y-4' : 'bg-surface-raised'}`}>
-                {p.popular && <span className="badge bg-lemon text-ink absolute -top-3 right-6">人気No.1</span>}
+                {p.popular && <span className="badge bg-accent text-ink absolute -top-3 right-6">人気No.1</span>}
                 <h3 className="font-bold text-lg">{p.name}</h3>
                 <p className="font-num font-semibold text-[28px] leading-tight">¥{p.price}<small className={`font-sans text-sm font-normal ml-1 ${p.popular ? '' : 'text-ink-muted'}`}>（税込）</small></p>
                 <ul className={`list-disc pl-5 text-sm leading-6 ${p.popular ? '' : 'text-ink-muted'}`}>
@@ -288,7 +289,7 @@ function App() {
           <ol className="grid md:grid-cols-3 gap-4 md:gap-6">
             {steps.map((s, i) => (
               <li key={s.title} className="card p-6 md:p-8 text-center">
-                <span className="font-num text-sm tracking-[.1em] text-mint font-bold">STEP 0{i + 1}</span>
+                <span className="font-num text-sm tracking-[.1em] text-brand font-bold">STEP 0{i + 1}</span>
                 <h3 className="font-bold text-xl my-2">{s.title}</h3>
                 <p className="text-sm leading-[22px] text-ink-muted">{s.desc}</p>
               </li>
@@ -298,14 +299,14 @@ function App() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="py-12 md:py-20 px-4 bg-mint-soft">
+      <section id="faq" className="py-12 md:py-20 px-4 bg-brand-soft">
         <div className="max-w-6xl mx-auto">
           <h2 className="h-sec">よくある質問</h2>
           <p className="sub-sec">ほかにも気になることは、お電話でお気軽にどうぞ。</p>
           <div className="grid md:grid-cols-2 gap-4">
             {faqs.map((f) => (
               <div key={f.q} className="card p-6">
-                <h3 className="font-bold flex gap-2 mb-2"><span className="font-num text-mint">Q</span>{f.q}</h3>
+                <h3 className="font-bold flex gap-2 mb-2"><span className="font-num text-brand">Q</span>{f.q}</h3>
                 <p className="text-sm leading-6 text-ink-muted">{f.a}</p>
               </div>
             ))}

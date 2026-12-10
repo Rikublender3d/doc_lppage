@@ -1,17 +1,18 @@
 /** @type {import('tailwindcss').Config} */
-// 色・文字・角丸はデザインシステム「歯科ドック リニューアル」の tokens.json に合わせている
+// 文字・角丸はデザインシステム「歯科ドック リニューアル」の tokens.json に合わせている
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        surface: { DEFAULT: "#f7f9f8", raised: "#ffffff" },
-        ink: { DEFAULT: "#14221f", muted: "#4f615c" },
-        mint: { DEFAULT: "#0b7a69", soft: "#dcf3ed" },
-        coral: { DEFAULT: "#c7412a", soft: "#ffe7e0", ink: "#b83a25" },
-        lemon: "#f7d65a",
-        line: { DEFAULT: "#dfe7e5", strong: "#879893" },
-        deep: { DEFAULT: "#14221f", on: "#f7f9f8" },
+        // 元サイトの配色（青＋アンバー）を引き継いでいる
+        surface: { DEFAULT: "#f8fafc", raised: "#ffffff" },
+        ink: { DEFAULT: "#1f2937", muted: "#4b5563" },
+        brand: { DEFAULT: "#2563eb", soft: "#eaf2fe" },
+        cta: { DEFAULT: "#fbbf24", soft: "#fef3c7", hover: "#fcd34d" },
+        accent: "#fcd34d",
+        line: { DEFAULT: "#e5e7eb", strong: "#9ca3af" },
+        deep: { DEFAULT: "#1e3a8a", on: "#f8fafc" },
       },
       fontFamily: {
         round: ['"Zen Maru Gothic"', '"Hiragino Maru Gothic ProN"', "sans-serif"],
@@ -20,8 +21,8 @@ export default {
       },
       borderRadius: { sm: "8px", md: "16px", lg: "28px" },
       boxShadow: {
-        card: "0 1px 2px rgba(20,34,31,0.06), 0 8px 24px rgba(20,34,31,0.06)",
-        float: "0 8px 32px rgba(20,34,31,0.16)",
+        card: "0 1px 2px rgba(17,24,39,0.06), 0 8px 24px rgba(17,24,39,0.06)",
+        float: "0 8px 32px rgba(17,24,39,0.16)",
       },
     },
   },
