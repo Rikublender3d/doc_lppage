@@ -2,21 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-.gradient-bg {
-  /* 現在の色を青系のグラデーションに置き換える */
-  background: linear-gradient(to right, #4a90e2, #6aaee7);
-  /* 例: 青から明るい青へ */
-  /* または、より深みのある青 */
-  /* background: linear-gradient(to right, #1a237e, #283593); */
+@layer base {
+  body { @apply bg-surface text-ink font-sans antialiased; }
+  :focus-visible { outline: 2px solid #0b7a69; outline-offset: 2px; }
 }
 
-/* 価格プランのハイライトがある場合 */
-.price-highlight {
-  background-color: #3b82f6;
-  /* Tailwindのblue-500に近い色 */
-}
-
-.price-highlight:hover {
-  background-color: #2563eb;
-  /* Tailwindのblue-600に近い色 */
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full font-bold tracking-wide border-2 border-transparent transition-colors; }
+  .btn-primary { @apply btn bg-coral text-white hover:bg-coral-ink; }
+  .btn-secondary { @apply btn bg-surface-raised text-mint border-mint hover:bg-mint-soft; }
+  .badge { @apply inline-flex items-center h-7 px-3 rounded-full text-[13px] font-bold tracking-wider bg-mint-soft text-ink; }
+  .card { @apply bg-surface-raised rounded-md shadow-card; }
+  .h-sec { @apply font-round text-2xl md:text-[32px] md:leading-[44px] font-bold text-center; }
+  .sub-sec { @apply text-center text-ink-muted mt-2 mb-8 md:mb-12; }
+  .marker { background: linear-gradient(transparent 80%, #f7d65a 80%); }
 }
